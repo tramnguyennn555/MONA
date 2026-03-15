@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Tour Online - MONA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; color: #333; }
+
+        /* --- MENU (GIỮ NGUYÊN ĐỂ ĐỒNG BỘ) --- */
+        .top-bar { background-color: #266b3c; color: white; display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; font-size: 13px; }
+        .top-bar-left span { margin-right: 20px; }
+        .top-bar-right a { color: white; text-decoration: none; margin-left: 15px; }
+
+        .main-nav { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { font-size: 28px; font-weight: 900; color: #266b3c; text-decoration: none; font-family: 'Arial Black', sans-serif; display: flex; align-items: center; gap: 5px; }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links li a { color: #333; text-decoration: none; font-weight: bold; text-transform: uppercase; font-size: 14px; }
+        .nav-links li a:hover { color: #3cb878; }
+
+        /* --- PHẦN NỘI DUNG ĐẶT TOUR --- */
+        .booking-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            display: flex; /* Chia làm 2 cột: Ảnh và Form */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Cột bên trái: Ảnh trang trí */
+        .booking-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+        .booking-image::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(38, 107, 60, 0.4); /* Lớp phủ xanh nhẹ */
+        }
+        .image-text { position: relative; z-index: 1; }
+        .image-text h2 { font-size: 32px; margin-bottom: 10px; }
+
+        /* Cột bên phải: Form nhập liệu */
+        .booking-form { flex: 1.2; padding: 40px; }
+        .booking-form h3 { color: #266b3c; margin-bottom: 25px; font-size: 24px; border-bottom: 2px solid #3cb878; display: inline-block; padding-bottom: 5px; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            font-family: inherit;
+        }
+        .form-group input:focus { border-color: #3cb878; box-shadow: 0 0 5px rgba(60, 184, 120, 0.3); }
+
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #3cb878;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background-color: #266b3c; transform: translateY(-2px); }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .booking-container { flex-direction: column; margin: 20px; }
+            .booking-image { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span><i class="fa-solid fa-phone"></i> 076 922 0162</span>
+            <span><i class="fa-solid fa-envelope"></i> demonhunter@gmail.com</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="dangnhapp.html">Đăng nhập</a>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="tinhoc.html" class="logo">M<i class="fa-solid fa-earth-americas"></i>NA</a>
+        <ul class="nav-links">
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <div class="booking-container">
+        <div class="booking-image">
+            <div class="image-text">
+                <h2>Khám Phá Thế Giới</h2>
+                <p>Cùng MONA trải nghiệm những hành trình tuyệt vời nhất.</p>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h3>Thông Tin Đặt Tour</h3>
+            <form action="#">
+                <div class="form-group">
+                    <label>Họ và Tên</label>
+                    <input type="text" placeholder="Nhập tên của bạn..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Số điện thoại</label>
+                        <input type="tel" placeholder="090..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="example@gmail.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Chọn Điểm Đến</label>
+                    <select>
+                        <option>-- Chọn điểm đến --</option>
+                        <option>Du lịch Anh – Scotland 7N6Đ khởi hành từ TP.HCM</option>
+                        <option>Du lịch Canada – Khám phá Mùa Thu Lá Phong 8N7Đ khởi hành từ TP.HCM</option>
+                        <option>Du Lịch Hàn Quốc Mùa Hoa Anh Đào 5N4Đ</option>
+                        <option>Du Lịch Nhật Bản Mùa Xuân 5N4Đ</option>
+                        <option>Du lịch Trung Quốc mùa xuân 6N5Đ</option>
+                        <option>Du lịch Thổ Nhĩ Kỳ Mùa Hoa Tulip 8N7Đ</option>
+                        <option>Du Lịch Phú Quốc – Nam Đảo 3N2Đ</option>
+                        <option>Tour Tây Bắc Săn Mây</option>
+                        <option>Tour Quy Nhơn - Phú Yên Mùa Xuân 4N3Đ</option>
+                        <option>Tour Du Lịch Côn Đảo Lễ 30/4 | Du Lịch Tâm Linh 3N2Đ</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ngày khởi hành</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Số người</label>
+                        <input type="number" min="1" value="1">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Yêu cầu thêm</label>
+                    <textarea rows="3" placeholder="Ghi chú thêm (khách sạn, ăn uống...)"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit" onclick="alert('Đã gửi yêu cầu đặt tour! Chúng tôi sẽ liên hệ bạn sớm nhất.')">
+                    GỬI YÊU CẦU ĐẶT TOUR
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

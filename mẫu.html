@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONA Travel - Khám phá thế giới</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <style>
+        /* Xóa khoảng trắng mặc định */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- THANH THÔNG TIN TRÊN CÙNG --- */
+        .top-bar {
+            background-color: #275d4a; /* Màu xanh lá đậm */
+            color: #d1e5dd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 50px;
+            font-size: 13px;
+        }
+        .top-bar-left span {
+            margin-right: 20px;
+        }
+        .top-bar-left i {
+            margin-right: 5px;
+            color: #4CAF50;
+        }
+        .top-bar-right a {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            background-color: #3bb371;
+            padding: 5px 15px;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+        .top-bar-right a:hover {
+            background-color: #2d8a56;
+        }
+
+        /* --- THANH MENU (HEADER) --- */
+        header {
+            position: absolute; /* Đè lên trên ảnh nền */
+            top: 40px; /* Cách thanh top-bar một khoảng */
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            z-index: 10;
+        }
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .menu a:hover {
+            color: #e0e0e0;
+        }
+
+        /* --- KHU VỰC ẢNH NỀN CHÍNH (HERO) --- */
+        .hero {
+            /* Bạn có thể thay link ảnh biển khác vào đây */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh; /* Cao bằng 100% màn hình */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Căn giữa dọc */
+            align-items: center;     /* Căn giữa ngang */
+            text-align: center;
+            color: white;
+            padding-top: 50px;
+        }
+
+        .hero h3 {
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+        }
+
+        /* --- NÚT BẤM --- */
+        .button-group {
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px; /* Bo tròn viền */
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffeb3b; /* Màu vàng */
+        }
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: white;
+        }
+        .btn-solid {
+            background-color: #3bb371; /* Xanh lá */
+            color: white;
+            border: 2px solid #3bb371;
+        }
+        .btn-solid:hover {
+            background-color: #2d8a56;
+            border-color: #2d8a56;
+        }
+     /* --- CSS CHO PHẦN TOUR NƯỚC NGOÀI --- */
+.tour-section {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.tour-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tour-header h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.dots span {
+    width: 8px;
+    height: 8px;
+    background: #4eb478; /* Màu xanh chuẩn Mona */
+    border-radius: 50%;
+}
+
+/* Chia lưới 3 cột */
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tour-item {
+    background: #fff;
+    border: 1px solid #eee;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.tour-item:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+}
+
+.tour-img-box {
+    overflow: hidden; /* Để ảnh không tràn khi zoom */
+    height: 220px;
+}
+
+.tour-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.tour-item:hover img {
+    transform: scale(1.1); /* Hiệu ứng phóng to ảnh khi rê chuột */
+}
+
+.tour-info {
+    padding: 20px;
+    border-top: 1px solid #f9f9f9;
+}
+
+.tour-info h3 {
+    font-size: 14px;
+    color: #e67e22; /* Màu cam giống hình mẫu */
+    margin-bottom: 10px;
+}
+
+.tour-price {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+.promo-countdown {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1600'); /* Ảnh nền thuyền biển mờ */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Hiệu ứng cuộn trang ảnh đứng yên */
+    padding: 80px 0;
+    text-align: center;
+    color: white;
+}
+
+.promo-text {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.highlight-orange { color: #f39c12; }
+.highlight-green { color: #4eb478; }
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.timer-box {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 120px;
+    padding: 20px 0;
+    border-radius: 5px;
+}
+
+.timer-box span {
+    display: block;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.timer-box p {
+    font-size: 12px;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+.btn-order {
+    display: inline-block;
+    background: #4eb478;
+    color: white;
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-order:hover {
+    background: #3d8e5f;
+    transform: scale(1.1);
+}
+/* --- LÝ DO CHỌN MONA --- */
+.why-choose-us {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 80px 0;
+    color: white;
+    text-align: center;
+}
+
+.section-title { font-size: 24px; margin-bottom: 40px; letter-spacing: 1px; }
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.why-card {
+    background: white;
+    color: #333;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    border-radius: 2px;
+}
+
+.why-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4eb478; /* Màu xanh lá tươi */
+    margin-right: 15px;
+}
+
+.why-text h4 { font-size: 16px; margin-bottom: 8px; }
+.why-text p { font-size: 13px; color: #666; line-height: 1.5; }
+        /* --- CSS CHO FOOTER MỚI --- */
+.main-footer {
+    background-color: #1b4b43; /* Màu xanh đậm giống header của bạn */
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+    margin-top: 40px;
+}
+
+.footer-grid {
+    display: flex; /* Dùng Flexbox để chia cột nằm ngang */
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.footer-col {
+    flex: 1; /* Chia đều không gian cho 3 cột */
+}
+
+/* Style cho cột Logo */
+.footer-logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 15px;
+}
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #d1d1d1;
+}
+
+/* Style cho cột Liên hệ */
+.footer-col h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+.contact-info {
+    list-style: none;
+    padding: 0;
+}
+.contact-info li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+.contact-info i {
+    color: #4eb478; /* Màu xanh tươi cho icon */
+    margin-right: 12px;
+    width: 20px;
+}
+
+/* Icon mạng xã hội */
+.footer-socials {
+    margin-top: 20px;
+}
+.footer-socials a {
+    color: #4eb478;
+    font-size: 18px;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+.footer-socials a:hover {
+    color: #ffffff;
+}
+
+/* Cột đăng ký nhận tin */
+.subscribe-group {
+    display: flex;
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+.subscribe-group input {
+    border: none;
+    padding: 12px;
+    flex: 1;
+    outline: none;
+}
+.subscribe-group button {
+    background: #4eb478;
+    border: none;
+    color: white;
+    padding: 0 15px;
+    cursor: pointer;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #aaa;
+}
+/* CSS reset cơ bản */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Phần nền chứa toàn bộ nội dung */
+        .feedback-section {
+            /* Thay link ảnh dưới bằng link ảnh phong cảnh của bạn */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 80px 20px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto; /* Code giúp căn giữa toàn bộ nội dung */
+        }
+
+        /* Tiêu đề */
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            margin-bottom: 60px;
+            font-weight: 300;
+        }
+
+        /* Lưới chứa 3 cột nhận xét */
+        .feedback-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        /* Từng thẻ nhận xét */
+        .feedback-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+        }
+
+        /* Ảnh đại diện tròn */
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Tạo hình tròn */
+            object-fit: cover;
+            border: 3px solid #ffffff; /* Viền trắng */
+            margin-bottom: 15px;
+        }
+
+        /* Đánh giá sao */
+        .stars {
+            color: #ff9800; /* Màu cam cho ngôi sao */
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* Nội dung chữ */
+        .review-text {
+            font-style: italic; /* In nghiêng giống ảnh */
+            font-size: 15px;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        .author-name {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* Responsive: Chuyển thành 1 cột khi xem trên màn hình nhỏ (điện thoại) */
+        @media (max-width: 768px) {
+            .feedback-grid {
+                flex-direction: column;
+            }
+        }
+        .blog-section {
+            padding: 50px 20px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* Dùng Flexbox để chia 3 cột */
+        .blog-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            width: 350px;
+            border: 1px solid #ddd;
+            text-align: left;
+            background: #fff;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            font-size: 16px;
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        .date {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .excerpt {
+            font-size: 14px;
+            margin-top: 10px;
+            color: #444;
+        }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 768px) {
+            .blog-container { flex-direction: column; align-items: center; }
+        }
+        /* Hiệu ứng mượt mà khi di chuột vào card */
+.blog-card {
+    transition: all 0.3s ease; /* Tạo độ mượt khi thay đổi */
+    overflow: hidden; /* Đảm bảo ảnh không bị tràn ra ngoài khi zoom */
+}
+
+/* Hiệu ứng khi di chuột vào */
+.blog-card:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* Tạo bóng đổ sâu hơn */
+    transform: translateY(-5px); /* Nhấc nhẹ thẻ lên trên */
+}
+
+/* Hiệu ứng zoom ảnh */
+.blog-card img {
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover img {
+    transform: scale(1.1); /* Phóng to ảnh 10% */
+}
+.tour-noi-dia {
+    padding: 60px 0;
+    text-align: center;
+}
+
+/* Tiêu đề và 3 dấu chấm xanh */
+.section-title h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 40px;
+}
+.dots span {
+    width: 10px; height: 10px;
+    background: #4eb478; /* Màu xanh lá chuẩn Mona */
+    border-radius: 50%;
+}
+
+/* Style cho thẻ Tour */
+.tour-card-nd {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+.tour-card-nd img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+.tour-card-nd:hover img {
+    transform: scale(1.1);
+}
+
+/* Khung đen mờ chứa thông tin */
+.tour-overlay {
+    position: absolute;
+    bottom: 20px; /* Cách đáy một khoảng nhỏ */
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Đen mờ 70% */
+    color: white;
+    padding: 15px;
+    box-sizing: border-box;
+}
+.tour-overlay .category { font-size: 11px; margin-bottom: 5px; color: #ccc; }
+.tour-overlay .name { font-size: 14px; font-weight: bold; margin-bottom: 5px; line-height: 1.4; }
+.tour-overlay .price { font-size: 15px; font-weight: bold; }
+
+/* Chỉnh màu nút Swiper */
+.swiper-button-next, .swiper-button-prev { color: #4eb478 !important; }
+{
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .dots {
+            color: #4CAF50;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        /* --- LƯỚI ẢNH 3 CỘT 2 HÀNG --- */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Khung chứa từng ảnh */
+        .gallery-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden; /* Đảm bảo hiệu ứng nằm gọn trong khung */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- HIỆU ỨNG RÊ CHUỘT (HOVER) --- */
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6); /* Nền đen mờ */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            opacity: 0; /* Mặc định giấu đi */
+            transition: opacity 0.3s ease; /* Hiệu ứng mờ dần */
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1; /* Rê chuột vô thì hiện lên */
+        }
+
+        /* --- KHUNG XEM ẢNH PHÓNG TO (LIGHTBOX) --- */
+        .lightbox {
+            display: none; /* Mặc định ẩn */
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+
+        .lightbox-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 80%; max-height: 80%;
+        }
+
+        #lightbox-img {
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        /* Nút đóng và qua lại */
+        .close, .prev, .next {
+            color: white;
+            position: absolute;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .close { top: 20px; right: 40px; }
+        .prev { top: 50%; left: 30px; transform: translateY(-50%); }
+        .next { top: 50%; right: 30px; transform: translateY(-50%); }
+
+        .close:hover, .prev:hover, .next:hover { color: #bbb; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span><i class="fa-solid fa-location-dot"></i> ĐỊA CHỈ</span>
+            <span><i class="fa-solid fa-envelope"></i> EMAIL</span>
+            <span><i class="fa-solid fa-phone"></i> 076 922 0162</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Đặt Tour Online</a>
+            <a href="dangnhap.html">Đăng Nhập</a>
+        </div>
+    </div>
+ <header>
+        <div class="logo">M<i class="fa-solid fa-earth-americas"></i>NA</div>
+        <div class="menu">
+            <a href="giới thiệu.html">GIỚI THIỆU</a>
+            <a href="tin tức.html">TIN TỨC</a>
+            <a href="liên hệ.html">LIÊN HỆ</a>
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h3>Mở mang tầm mắt cùng MONA Travel</h3>
+        <h1>KHÁM PHÁ THẾ GIỚI</h1>
+        
+        <div class="button-group">
+            <a href="#" class="btn btn-outline">NHÓM 1 - LỚP 12A10</a>
+            <a href="#" class="btn btn-solid">CHỌN TOUR</a>
+        </div>
+    </section>
+    <section class="tour-section">
+    <div class="container">
+        <div class="tour-header">
+            <h2>TOUR NƯỚC NGOÀI</h2>
+            <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+
+     <div class="tour-grid">
+            <div class="tour-item">
+                <a href="anh-tour.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=500" alt="Anh">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH ANH</h3>
+                        <p class="tour-price">59,900,000 ₫</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="tour-item">
+                <a href="canada-tour.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1503756234508-e32369269deb?w=500" alt="Canada">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH CANADA</h3>
+                        <p class="tour-price">97,900,000 đ</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="tour-item">
+                <a href="chau-a-1.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=500" alt="Châu Á">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH CHÂU Á</h3>
+                        <p class="tour-price">14,999,000 ₫</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="tour-item">
+                <a href="chau-a-2.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500" alt="Châu Á 2">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH CHÂU Á</h3>
+                        <p class="tour-price">37,999,000 ₫</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="tour-item">
+                <a href="chau-au.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500" alt="Châu Âu">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH CHÂU ÂU</h3>
+                        <p class="tour-price">49,900,000 ₫</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="tour-item">
+                <a href="chau-my.html" style="display: block; text-decoration: none; color: inherit;">
+                    <div class="tour-img-box">
+                        <img src="https://images.unsplash.com/photo-1550586678-f7225f03c44b?w=500" alt="Châu Mỹ">
+                    </div>
+                    <div class="tour-info">
+                        <h3>DU LỊCH CHÂU MỸ</h3>
+                        <p class="tour-price">34,900,000 ₫</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+  
+<section class="promo-countdown">
+    <div class="container promo-wrapper">
+        <div class="promo-text">
+            <p>Ưu đãi <span class="highlight-orange">ĐẶC BIỆT</span> cho mùa Lễ hội. Giảm giá <span class="highlight-green">30%</span></p>
+            <p>Cho <span class="highlight-green">50</span> khách hàng đầu tiên đặt Tour nước ngoài</p>
+        </div>
+        
+        <div class="countdown-timer">
+            <div class="timer-box">
+                <span id="hours">00</span>
+                <p>GIỜ</p>
+            </div>
+            <div class="timer-box">
+                <span id="minutes">00</span>
+                <p>PHÚT</p>
+            </div>
+            <div class="timer-box">
+                <span id="seconds">00</span>
+                <p>GIÂY</p>
+            </div>
+        </div>
+
+        <a href="#" class="btn-order">ĐẶT NGAY</a>
+    </div>
+</section>
+<section class="tour-noi-dia">
+    <div class="container">
+        <div class="section-title">
+            <h2>TOUR NỘI ĐỊA</h2>
+            <div class="dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <div class="swiper myNoiDiaSwiper">
+            <div class="swiper-wrapper">
+                
+                <div class="swiper-slide">
+                    <div class="tour-card-nd">
+                        <img src="https://booking.muongthanh.com/upload_images/images/H%60/thung-lung-muong-hoa.jpg" alt="Sapa">
+                        <div class="tour-overlay">
+                            <p class="category">DU LỊCH MIỀN BẮC</p>
+                            <h3 class="name">Tour Tây Bắc Săn Mây: Điện Biên - Tà Xùa - Mộc Châu 4N3Đ</h3>
+                            <p class="price">9,490,000 đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="tour-card-nd">
+                    <a href="ha long.html" style="display: block; text-decoration: none; color: inherit;">
+                        <img src="https://ik.imagekit.io/tvlk/blog/2021/04/phu-quoc-2.jpg" alt="Hạ Long">
+                        <div class="tour-overlay">
+                            <p class="category">DU LỊCH MIỀN NAM</p>
+                            <h3 class="name">Du Lịch Phú Quốc – Nam Đảo 3 ngày 2 đêm </h3>
+                            <p class="price">4,999,000 đ</p>
+                       </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="tour-card-nd">
+                        <img src="https://www.vietnambooking.com/wp-content/uploads/2020/07/hon-kho-quy-nhon-1.jpg" alt="Đà Nẵng">
+                        <div class="tour-overlay">
+                            <p class="category">DU LỊCH MIỀN TRUNG</p>
+                            <h3 class="name">TOUR QUY NHƠN - PHÚ YÊN MÙA XUÂN 4N3Đ | MŨI ĐIỆN - GÀNH ĐÁ DĨA - KỲ CO - EO GIÓ</h3>
+                            <p class="price">6,999,000 đ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="tour-card-nd">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?w=600" alt="Phú Quốc">
+                        <div class="tour-overlay">
+                            <p class="category">DU LỊCH MIỀN NAM</p>
+                            <h3 class="name">TOUR PHÚ QUỐC MÙA XUÂN 3N2Đ | GRAND WORLD - VINWONDERS - SAFARI - CÁP TREO HÒN THƠM</h3>
+                            <p class="price">6,999,000 đ</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </div>
+</section>
+<section class="why-choose-us">
+    <div class="container">
+        <h2 class="section-title">LÝ DO CHỌN MONA TRAVEL</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <span class="why-number">01.</span>
+                <div class="why-text">
+                    <h4>Hỗ trợ 24/7</h4>
+                    <p>Đội ngũ tư vấn của Mona Travel luôn sẵn sàng hỗ trợ khách hàng mọi lúc, mọi nơi. Chúng tôi giải đáp nhanh chóng mọi thắc mắc và hỗ trợ bạn trong suốt hành trình để chuyến đi luôn thuận lợi và an tâm.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <span class="why-number">02.</span>
+                <div class="why-text">
+                    <h4>Nhiều ưu đãi</h4>
+                    <p>Mona Travel thường xuyên mang đến các chương trình khuyến mãi, giảm giá và ưu đãi đặc biệt giúp khách hàng tiết kiệm chi phí nhưng vẫn tận hưởng dịch vụ du lịch chất lượng.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <span class="why-number">03.</span>
+                <div class="why-text">
+                    <h4>Giá rẻ</h4>
+                    <p>Chúng tôi cam kết cung cấp các tour du lịch với mức giá cạnh tranh, minh bạch và phù hợp với nhiều đối tượng khách hàng, giúp bạn dễ dàng lựa chọn chuyến đi phù hợp ngân sách.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <span class="why-number">04.</span>
+                <div class="why-text">
+                    <h4>Hài lòng 100%</h4>
+                    <p>Sự hài lòng của khách hàng là ưu tiên hàng đầu của Mona Travel. Chúng tôi luôn nỗ lực mang đến trải nghiệm du lịch trọn vẹn, dịch vụ chu đáo và chất lượng vượt mong đợi.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <span class="why-number">05.</span>
+                <div class="why-text">
+                    <h4>Uy tín</h4>
+                    <p>Với nhiều năm kinh nghiệm trong lĩnh vực du lịch, Mona Travel xây dựng được uy tín nhờ dịch vụ chuyên nghiệp, lịch trình rõ ràng và sự tận tâm trong từng chuyến đi.</p>
+                </div>
+            </div>
+            <div class="why-card">
+                <span class="why-number">06.</span>
+                <div class="why-text">
+                    <h4>Nhanh chóng</h4>
+                    <p>Quy trình đặt tour đơn giản, nhanh gọn và thuận tiện. Chỉ với vài bước đăng ký, bạn đã có thể dễ dàng lựa chọn và đặt ngay chuyến du lịch mong muốn.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="blog-section">
+    <h2 class="title">CẨM NANG DU LỊCH TỪ A – Z</h2>
+    <div style="color: green; margin-bottom: 30px;">● ● ●</div>
+
+    <div class="blog-container">
+        <article class="blog-card">
+         <a href="binh da.html" style="display: block; text-decoration: none; color: inherit;">
+            <img src="https://vcdn1-dulich.vnecdn.net/2022/04/08/binhbavnexpressruahayxin-16493-3206-1982-1649406973.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=21Ay78ESvpLp2oWvt74PyQ" alt="Bình Ba">
+            <div class="card-content">
+                <h3>Tất tần tật những kinh nghiệm bạn cần biết...</h3>
+                <p class="date">7 Tháng Mười Hai, 2018</p>
+                <p class="excerpt">Giới thiệu sơ lược về đảo Bình Ba. Bình Ba là một đảo nhỏ, diện [...]</p>
+            </a>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://s3-cmc.travel.com.vn/vtv-image/Images/Destination/tf__1_8905_dai.webp" alt="Đài Loan">
+            <div class="card-content">
+                <h3>Vì sao bạn phải đến Đài Loan một lần trong đời?</h3>
+                <p class="date">7 Tháng Mười Hai, 2018</p>
+                <p class="excerpt">Khung cảnh tuyệt đẹp: Đài Loan được bao phủ bởi màu xanh [...]</p>
+            </div>
+        </article>
+
+        <article class="blog-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF_YKtb59N2YqIWEd_7CvpCCQZ9I9Tjhlhpg&s" alt="Nha Trang">
+            <div class="card-content">
+                <h3>Du lịch Nha Trang: 10 điểm du lịch hấp dẫn nhất</h3>
+                <p class="date">7 Tháng Mười Hai, 2018</p>
+                <p class="excerpt">1. Vinpearl Land Toạ lạc trên đảo Hòn Tre với những bãi biển [...]</p>
+            </div>
+        </article>
+    </div>
+</section>
+<section class="feedback-section">
+        <div class="container">
+            <h2 class="section-title">KHÁCH HÀNG NHẬN XÉT</h2>
+            <p class="section-subtitle">Cùng nhau tạo những trải nghiệm tuyệt vời cho khách hàng</p>
+
+            <div class="feedback-grid">
+                <div class="feedback-card">
+                    <img src="hung.jpg" alt="SINH HÙNG" class="avatar">
+                    <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                    <p class="review-text">"Tôi thấy dịch vụ chu đáo, lịch trình hợp lý và hướng dẫn viên rất nhiệt tình. Tôi cảm thấy rất hài lòng với chuyến đi Đà Lạt này và sẽ tiếp tục lựa chọn MONA Travel cho những chuyến du lịch tiếp theo."</p>
+                    <p class="author-name">SINH HÙNG / Tour Đà Lạt</p>
+                </div>
+
+                <div class="feedback-card">
+                    <img src="lmai.jpg" alt="LÊ MAI" class="avatar">
+                    <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                    <p class="review-text">"Tôi vừa đi tour du lịch Hàn Quốc ngày 24.03 vừa qua. Cảm nhận ăn ngon chất lượng. Hướng dẫn quá tốt quá nhiệt tình thân thiện chăm sóc chu đáo tận tình. Thay mặt cho gia đình 1 lần nữa cảm ơn MONA Travel."</p>
+                    <p class="author-name">LÊ MAI/ Tour Hàn Quốc</p>
+                </div>
+
+                <div class="feedback-card">
+                    <img src="ngmai.jpg" alt="Mirorim" class="avatar">
+                    <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+                    <p class="review-text">"Tôi đi Singapore vào ngày 15.01 vừa rồi và cảm thấy các dịch vụ khá ổn từ khách sạn, nhà hàng, phương tiện di chuyển đến hành trình tham quan. Mong rằng công ty sẽ phát huy tốt những điều này và tốt hơn."</p>
+                    <p class="author-name">NGUYỄN MAI / Tour Singapore</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <h2 class="title" style="text-align: center;">THIÊN ĐƯỜNG HỘI TỤ</h2>
+    <div class="dots">● ● ●</div>
+
+    <div class="gallery-container">
+        <div class="gallery-item" onclick="openLightbox(0)">
+            <img src="qtlv.jpg" title="Quảng trường Lâm Viên" alt="Quảng trường">
+            <div class="overlay">Quảng trường Lâm Viên</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+            <img src="dtlm.jpg" title="Đấu trường La Mã" alt="La Mã">
+            <div class="overlay">Đấu trường La Mã</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(2)">
+            <img src="anh3.jpg" title="Cầu cổ Stari Most" alt="Stari Most">
+            <div class="overlay">Cầu cổ Stari Most</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(3)">
+            <img src="anh4.jpg" title="Morocco - Tây Ban Nha" alt="Tây Ban Nha">
+            <div class="overlay">Morocco - Tây Ban Nha</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(4)">
+            <img src="anh5.jpg" title="Thủy quốc trên cạn - Italy" alt="Italy">
+            <div class="overlay">Thủy quốc trên cạn - Italy</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(5)">
+            <img src="anh6.jpg" title="Vương quốc Wonderland" alt="Wonderland">
+            <div class="overlay">Vương quốc Wonderland</div>
+        </div>
+    </div>
+
+    <div id="myLightbox" class="lightbox">
+        <span class="close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="">
+        </div>
+        <span class="prev" onclick="changeImage(-1)">&#10094;</span>
+        <span class="next" onclick="changeImage(1)">&#10095;</span>
+    </div>
+
+    <footer class="main-footer">
+    <div class="container footer-grid">
+        <div class="footer-col about-col">
+            <a href="#" class="footer-logo">M<i class="fas fa-globe-asia"></i>NA</a>
+            <p>Nâng tầm du lịch Việt cùng vươn xa châu lục. Đem đến những trải nghiệm thú vị nhất cho từng khách hàng.</p>
+        </div>
+
+        <div class="footer-col contact-col">
+            <h3>LIÊN HỆ</h3>
+            <ul class="contact-info">
+                <li><i class="fas fa-map-marker-alt"></i> 319 - C16 Lý Thường Kiệt, Q.11, HCM</li>
+                <li><i class="fas fa-phone"></i> 0126 922 0162</li>
+                <li><i class="fas fa-envelope"></i> demonhunter@gmail.com</li>
+            </ul>
+            <div class="footer-socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col newsletter-col">
+            <h3>ĐĂNG KÝ NHẬN TIN TỨC</h3>
+            <div class="subscribe-group">
+                <input type="email" placeholder="Email ...">
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2026 Mona Media - Nhóm 1 lớp 12A10</p>
+    </div>
+</footer>
+<script>
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.gallery-item img'); // Lấy tất cả ảnh
+        const lightbox = document.getElementById('myLightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        // Hàm mở ảnh to
+        function openLightbox(index) {
+            currentIndex = index;
+            lightbox.style.display = 'block';
+            lightboxImg.src = images[currentIndex].src;
+        }
+
+        // Hàm đóng ảnh
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Hàm lướt qua lại
+        function changeImage(step) {
+            currentIndex += step;
+            // Nếu qua khỏi ảnh cuối thì quay lại ảnh đầu
+            if (currentIndex >= images.length) {
+                currentIndex = 0;
+            }
+            // Nếu lùi khỏi ảnh đầu thì tới ảnh cuối
+            if (currentIndex < 0) {
+                currentIndex = images.length - 1;
+            }
+            lightboxImg.src = images[currentIndex].src;
+        }
+    </script>
+<script>var swiperNoiDia = new Swiper(".myNoiDiaSwiper", {
+    slidesPerView: 3,        // Hiện 3 cái
+    spaceBetween: 25,       // Khoảng cách giữa các ô
+    loop: true,             // Lướt vòng tròn
+    autoplay: {
+        delay: 3000,        // 3 giây tự lướt
+        disableOnInteraction: false,
+    },
+    navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+    },
+    // Chỉnh cho điện thoại
+    breakpoints: {
+        320: { slidesPerView: 1 },
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+    }
+});</script>
+<script>
+    // Thiết lập thời gian kết thúc (Ví dụ: 24 giờ kể từ bây giờ)
+    let countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+
+    let x = setInterval(function() {
+        let now = new Date().getTime();
+        let distance = countDownDate - now;
+
+        // Tính toán giờ, phút, giây
+        let hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Hiển thị kết quả vào các thẻ id
+        document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+        document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+        // Nếu hết thời gian
+        if (distance < 0) {
+            clearInterval(x);
+            document.querySelector(".countdown-timer").innerHTML = "HẾT THỜI GIAN ƯU ĐÃI!";
+        }
+    }, 1000);
+</script>
+</body>
+</html>

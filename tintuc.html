@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức Du Lịch - MONA</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* === RESET CƠ BẢN === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f7f7f7; color: #333; }
+
+        /* === 1. THANH LIÊN HỆ TRÊN CÙNG === */
+        .top-bar {
+            background-color: #2b7a54; 
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 5%;
+            font-size: 13px;
+        }
+        .top-bar-left span { margin-right: 20px; }
+        .top-bar-right .btn-book { background-color: #3cb878; color: white; padding: 5px 15px; text-decoration: none; font-weight: bold; border-radius: 3px; margin-right: 10px; }
+        .top-bar-right .btn-login { color: white; text-decoration: none; opacity: 0.9; }
+        /* === 2. THANH MENU CÓ NỀN HOÀNG HÔN === */
+.main-nav {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=1200') center/cover no-repeat;
+    display: flex;
+    justify-content: space-between; /* Giữ logo trái, tìm kiếm phải */
+    align-items: center;
+    padding: 25px 5%;
+}
+
+/* Đẩy danh sách link ra chính giữa */
+.nav-links { 
+    list-style: none; 
+    display: flex; 
+    gap: 30px; 
+    align-items: center;
+    position: absolute; /* Sử dụng absolute để căn giữa tuyệt đối */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-links li a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: bold; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    transition: color 0.3s; 
+}
+
+.nav-links li a:hover { color: #3cb878; }
+
+/* Tách riêng icon tìm kiếm ra để nằm bên phải cùng */
+.search-icon {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    margin-left: auto; /* Đảm bảo nó luôn nằm bên phải */
+}
+
+        /* --- PHẦN LOGO MỚI (CHỈNH Ở ĐÂY NÈ) --- */
+        .logo { 
+            font-size: 35px; 
+            font-weight: 900; /* Cho chữ siêu đậm */
+            color: white; 
+            text-decoration: none; 
+            display: flex; 
+            align-items: center; 
+            gap: 2px; /* Khoảng cách giữa chữ và quả địa cầu */
+            font-family: 'Arial Black', Gadget, sans-serif; /* Font chữ dày để giống ảnh */
+            text-transform: uppercase;
+        }
+        .logo i {
+            font-size: 0.85em; /* Quả địa cầu nhỏ hơn chữ một xíu cho cân đối */
+            color: white;
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-links li a { color: white; text-decoration: none; font-weight: bold; font-size: 14px; text-transform: uppercase; transition: color 0.3s; }
+        .nav-links li a:hover { color: #3cb878; }
+
+        /* === 3. KHUNG CHỨA 3 TIN TỨC === */
+        .news-section {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* === THẺ TIN TỨC === */
+        .news-card {
+            background: #fff;
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #2b7a54; 
+        }
+
+        .news-img { width: 100%; height: 220px; object-fit: cover; }
+        .news-content { padding: 25px 20px; flex-grow: 1; }
+        
+        .news-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+        .news-date { font-size: 13px; color: #999; margin-bottom: 15px; display: block; }
+        .news-excerpt { font-size: 14px; color: #666; line-height: 1.6; }
+        /* Thêm đoạn này để chỉnh định dạng link cho tiêu đề */
+.news-title a {
+    color: #333; /* Giữ màu đen nguyên bản */
+    text-decoration: none; /* Bỏ gạch chân */
+    transition: color 0.3s ease; /* Hiệu ứng chuyển màu mượt mà */
+}
+
+/* Đổi sang màu xanh của theme khi di chuột vào link */
+.news-title a:hover {
+    color: #2b7a54; 
+}
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>📍 ĐỊA CHỈ</span>
+            <span>✉ EMAIL</span>
+            <span>📞 076 922 0162</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="dattour.html" class="btn-book">Đặt Tour Online</a>
+            <a href="dangnhapp.html" class="btn-login">Đăng nhập</a>
+        </div>
+    </div>
+    <div class="main-nav">
+    <a href="tinhoc.html" class="logo">M<i class="fa-solid fa-earth-americas"></i>NA</a>
+    
+    <ul class="nav-links">
+        <li><a href="gioithieu.html">Giới thiệu</a></li>
+        <li><a href="tintuc.html">Tin tức</a></li>
+        <li><a href="lienhe.html">Liên hệ</a></li>
+    </ul>
+
+    <a href="#" class="search-icon">🔍</a>
+</div>
+
+    <div class="news-section">
+        <div class="news-grid">
+            <div class="news-card">
+    <a href="binh da.html">
+        <img class="news-img" src="https://vcdn1-dulich.vnecdn.net/2022/04/08/binhbavnexpressruahayxin-16493-3206-1982-1649406973.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=21Ay78ESvpLp2oWvt74PyQ" alt="Bình Ba">
+    </a>
+    <div class="news-content">
+        <h3 class="news-title">
+            <a href="binh da.html">Tất tần tật những kinh nghiệm bạn cần biết trước khi du lịch Bình Ba</a>
+        </h3>
+        <span class="news-date">6 Tháng Mười Hai, 2025</span>
+        <p class="news-excerpt">Giới thiệu sơ lược về đảo Bình Ba Bình Ba là một đảo nhỏ, diện [...]</p>
+    </div>
+</div>
+<div class="news-card">
+    <a href="dalat.html">
+        <img class="news-img" src="https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2024/01/dia-diem-du-lich-da-lat-thumbnail.jpg" alt="Đà Lạt">
+    </a>
+    <div class="news-content">
+        <h3 class="news-title">
+            <a href="dalat.html"> Khu nghỉ dưỡng Đà Lạt giá rẻ bạn nên cân nhắc trong dịp tết dương lịch này</a>
+        </h3>
+        <span class="news-date">6 Tháng Mười Hai, 2025</span>
+        <p class="news-excerpt">Khu nghỉ dưỡng Đà Lạt Wonder giá chỉ còn 1.155.000 đồng Nằm yên bình trên đường [...]</p>
+    </div>
+</div>
+<div class="news-card">
+    <a href="nha trang.html">
+        <img class="news-img" src="https://baokhanhhoa.vn/file/e7837c02857c8ca30185a8c39b582c03/012025/z6223362576777_15a21ef00a73b25851a3972d86795475_20250113104122.jpg" alt="Nha Trang">
+    </a>
+    <div class="news-content">
+        <h3 class="news-title">
+            <a href="nha trang.html">Du lịch Nha Trang: Những điểm du lịch tham quan hấp dẫn nhất</a>
+        </h3>
+        <span class="news-date">6 Tháng Mười Hai, 2025</span>
+        <p class="news-excerpt">1. Vinpearl Land Toạ lạc trên đảo Hòn Tre với những bãi biển trong xanh [...]</p>
+    </div>
+</div>
+        </div>
+    </div>
+
+</body>
+</html>

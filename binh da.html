@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinh nghiệm du lịch Bình Ba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>/* Font chữ cơ bản giống các trang tin tức hiện nay */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.blog-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Tiêu đề */
+.category {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+    line-height: 1.3;
+}
+
+.divider {
+    width: 40px;
+    height: 3px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+/* Banner và Badge ngày tháng */
+.banner-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.date-badge {
+    position: absolute;
+    top: 20px;
+    left: -10px; /* Tạo hiệu ứng hơi nhô ra ngoài */
+    background: #fff;
+    border: 2px solid #4CAF50; /* Màu xanh lá như trong ảnh */
+    padding: 5px 10px;
+    text-align: center;
+    z-index: 10;
+}
+
+.date-badge .day {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.date-badge .month {
+    font-size: 12px;
+    color: #4CAF50;
+}
+
+/* Hình ảnh */
+.featured-image, .content-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Nội dung văn bản */
+.section-title {
+    font-size: 24px;
+    margin: 30px 0 20px;
+    color: #222;
+}
+
+p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+@media (max-width: 600px) {
+    .blog-container {
+        padding: 15px;
+    }
+    .main-title {
+        font-size: 24px;
+    }
+}
+/* Thêm dòng này vào class có sẵn của bạn */
+.blog-container {
+    position: relative; /* Bắt buộc có để nút "hít" vào khung này */
+    max-width: 800px;
+    margin: 40px auto; /* Tăng margin top một chút để nút có chỗ hiển thị */
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Style cho nút quay lại hình tròn */
+.btn-back-blog {
+    position: absolute;
+    top: -20px; /* Cho đè lên cạnh trên của khung trắng */
+    left: -20px; /* Cho đè ra ngoài cạnh trái một chút */
+    width: 45px;
+    height: 45px;
+    background-color: #4CAF50; /* Màu xanh lá chuẩn của badge ngày tháng */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: 0.3s ease;
+}
+
+.btn-back-blog:hover {
+    background-color: #388E3C;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+    <article class="blog-container">
+        <a href="tintuc.html" class="btn-back-blog" title="Quay lại">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <header class="post-header">
+            <p class="category">TIN TỨC</p>
+            <h1 class="main-title">Tất tần tật những kinh nghiệm bạn cần biết trước khi du lịch Bình Ba</h1>
+            <div class="divider"></div>
+        </header>
+        <div class="banner-wrapper">
+            <div class="date-badge">
+                <span class="day">07</span>
+                <span class="month">Th12</span>
+            </div>
+            <img src="kinh-nghiem-du-lich-binh-ba-ivivu.jpg" alt="Du lịch Bình Ba" class="featured-image">
+        </div>
+
+        <section class="post-content">
+            <h2 class="section-title">Giới thiệu sơ lược về đảo Bình Ba</h2>
+            
+            <p>Bình Ba là một đảo nhỏ, diện tích trên 3km2, thuộc xã Cam Bình, thành phố Cam Ranh, tỉnh Khánh Hòa. Cách Nha Trang 60km, cách thành phố Hồ Chí Minh tầm 390km. Muốn đến Bình Ba, bắt buộc chúng ta phải đến cảng Ba Ngòi. Cảng Ba Ngòi cách sân bay Cam Ranh 15km, Bình Ba cách cảng Ba Ngòi cũng 15km.</p>
+
+            <p>Trước đây, Bình Ba là đảo quân sự, hạn chế dân ở ngoài vào đảo. Bây giờ, luật lệ đã được nới lỏng, <strong>nhưng vẫn cấm người ngoại quốc</strong>. Đây cũng là lý do vì sao bây giờ đảo Bình Ba mới nổi tiếng! Ngoài ra, nếu không muốn bị đuổi khỏi đảo sớm, bạn cũng không nên tò mò đến những vùng bị quân đội cấm hoặc có những hành động gây rối, quá khích.</p>
+
+            <img src="dat-phong-khach-san-grand-ho-tram-gia-re_du-lich-viet_0 (1).png" alt="Toàn cảnh đảo Bình Ba" class="content-image">
+            <p> Vì được quân đội quản lý khá kỹ, nên Bình Ba vẫn là một đảo tương đối hoang sơ, thiên nhiên vẫn còn giữ được nét mộc mạc, chưa bị con người tàn phá. Dạo gần đây, với lượng khách kéo về Bình Ba ngày càng nhiều, hạ tầng cơ sở chưa phát triển theo kịp với lượng khách đến, khiến môi trường ở đảo không còn trong trẻo như thuở nào.</p>
+            <h2 class="section-title">Nên du lịch Bình Ba vào thời điểm nào?</h2>
+            <p>Bạn có thể du lịch Bình Ba lúc nào bạn muốn, nhưng lý tưởng nhất vẫn là từ tháng 3 đến tháng 9. Bên cạnh đó, bạn cũng nên cố gắng đến Bình Ba vào ngày thường, bởi ngày lễ tết lượng khách đổ về đây cực đông, làm bạn khó mà thưởng thức hết vẻ đẹp của đảo. Ngoài ra, để không phải chụp giật, bạn cũng nên dành ra khoảng trên 2 ngày ở trên đảo.</p>
+        </section>
+    </article>
+
+</body>
+</html>

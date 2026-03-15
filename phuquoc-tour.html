@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết Tour Phú Quốc - MONA Travel</title>
+    <style>
+        /* TỔNG THỂ */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; color: #333; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 30px; background: #fff; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        
+        /* PHẦN ĐẦU: ẢNH VÀ THÔNG TIN TOUR (Giống mẫu image_83f66c.jpg) */
+        .tour-header { display: flex; gap: 40px; margin-bottom: 40px; }
+        .tour-image { flex: 1.2; }
+        .tour-image img { width: 100%; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .tour-info { flex: 1; display: flex; flex-direction: column; }
+        .tour-info h1 { font-size: 26px; color: #e91e63; margin: 0 0 5px 0; line-height: 1.3; font-weight: bold; }
+        .tour-info .price { font-size: 28px; font-weight: 800; color: #333; margin-bottom: 20px; }
+        .tour-info .desc { font-size: 15px; line-height: 1.7; color: #666; margin-bottom: 30px; text-align: justify; }
+        .btn-book { background-color: #e91e63; color: white; border: none; padding: 15px 40px; font-size: 17px; font-weight: bold; cursor: pointer; border-radius: 5px; width: fit-content; transition: 0.3s; text-transform: uppercase; }
+        .btn-book:hover { background-color: #c2185b; transform: translateY(-2px); }
+        .category { margin-top: auto; padding-top: 20px; font-size: 14px; color: #888; border-top: 1px solid #eee; }
+
+        /* PHẦN LỊCH TRÌNH (Timeline chuẩn xanh lá) */
+        .tour-itinerary h2 { border-bottom: 3px solid #4eb478; display: inline-block; padding-bottom: 8px; color: #222; margin-bottom: 30px; font-size: 22px; }
+        .itinerary-box { border-left: 3px solid #4eb478; padding-left: 30px; margin-left: 10px; }
+        .day-item { position: relative; margin-bottom: 40px; }
+        .day-item::before { content: ""; position: absolute; left: -39px; top: 0; width: 16px; height: 16px; background: #4eb478; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px #4eb478; }
+        .day-item h3 { margin: 0 0 12px 0; font-size: 19px; color: #222; }
+        .day-item p { font-size: 15.5px; line-height: 1.8; color: #222; margin: 0; text-align: justify; }
+
+        /* POPUP (MODAL) */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); align-items: center; justify-content: center; }
+        .modal-content { background: #fff; padding: 30px; border-radius: 8px; width: 450px; position: relative; }
+        .close-btn { position: absolute; top: -15px; right: -15px; background: #000; color: #fff; width: 34px; height: 34px; border-radius: 50%; text-align: center; line-height: 30px; cursor: pointer; border: 2px solid #fff; font-size: 20px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+        .btn-submit { background-color: #4eb478; color: white; border: none; padding: 12px 0; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        /* Thêm position: relative để làm điểm tựa cho nút đè lên */
+.container { 
+    position: relative; 
+    max-width: 1100px; 
+    margin: 40px auto; 
+    padding: 30px; 
+    background: #fff; 
+    border-radius: 8px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); 
+}
+
+/* Nút quay lại kiểu đè lên góc trái */
+.btn-back { 
+    position: absolute; /* Giúp nút đè lên khung */
+    top: 15px; 
+    left: 15px; 
+    display: inline-block; 
+    padding: 8px 15px; 
+    background-color: #4eb478; 
+    color: white; 
+    text-decoration: none; 
+    border-radius: 4px; 
+    font-weight: bold; 
+    font-size: 13px;
+    transition: 0.3s;
+    z-index: 10; /* Đảm bảo luôn nằm trên cùng */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.btn-back:hover { 
+    background-color: #3a8a5b; 
+    transform: scale(1.05);
+}
+    </style>
+</head>
+<body>
+     <div class="container">
+        <a href="tinhoc.html" class="btn-back">← Quay lại</a>
+        <div class="tour-header">
+            <div class="tour-image">
+            <img src="https://tour.dulichvietnam.com.vn/uploads/tour/1554889253_phu-quoc.jpg" alt="Phú Quốc">
+            </div>
+            <div class="tour-info">
+            <h1>Du Lịch Phú Quốc – Nam Đảo 3N2Đ </h1>
+            <p class="price"> 4,290,000 đ</p>
+            <p class="desc">Phú Quốc là điểm đến nổi tiếng với những bãi biển trong xanh, cát trắng mịn cùng thiên nhiên hoang sơ tuyệt đẹp. Đến với Phu Quoc, du khách sẽ được tận hưởng không khí biển trong lành, khám phá các hòn đảo thơ mộng và trải nghiệm nhiều hoạt động thú vị. Hành trình 3 ngày 2 đêm hứa hẹn mang đến những phút giây thư giãn và những kỷ niệm đáng nhớ tại đảo ngọc của Vietnam.</p>
+            <div style="margin-bottom: 25px; font-size: 15px; color: #444; line-height: 1.6;">
+                <p style="margin: 0;"><strong>Thời gian:</strong> 3 ngày 2 đêm</p>
+                <p style="margin: 0;"><strong>Ngày khởi hành:</strong> 20/03/2026</p>
+                <p style="margin: 0;"><strong>Xuất phát:</strong> Từ Hồ Chí Minh</p>
+            </div>
+            <button class="btn-book" id="btnMoPopup">ĐẶT NGAY</button>
+            <p class="category">Danh mục: Du lịch Miền Nam, Du lịch Phú Quốc</p>
+        </div>
+    </div> <div class="tour-itinerary">
+        <h2>LỊCH TRÌNH CHI TIẾT</h2>
+        <div class="itinerary-box">
+            <div class="day-item">
+                <h3>Ngày 1: TP.HCM ✈ Phú Quốc – Khám phá đảo ngọc</h3>
+                <p>Đoàn tập trung tại Tan Son Nhat International Airport làm thủ tục khởi hành đến Phu Quoc. Sau khi đến nơi, du khách tham quan các điểm nổi tiếng như Ho Quoc Pagoda – ngôi chùa nằm trên núi hướng ra biển với khung cảnh tuyệt đẹp. Buổi chiều tự do tắm biển và khám phá chợ đêm Phú Quốc.</p>
+            </div>
+            <div class="day-item">
+                <h3>Ngày 2: Khám phá Nam Đảo – Thiên đường biển đảo</h3>
+                <p>Đoàn tham quan khu vực Phu Quoc Southern Islands, trải nghiệm cano khám phá các hòn đảo nhỏ, lặn ngắm san hô và tận hưởng làn nước biển trong xanh. Du khách có thể check-in tại Hon Thom Cable Car, tuyến cáp treo vượt biển dài nổi tiếng của Phú Quốc.</p>
+            </div>
+            <div class="day-item">
+                <h3>Ngày 3: Phú Quốc ✈ TP.HCM</h3>
+                <p>Buổi sáng du khách tự do nghỉ ngơi, mua sắm đặc sản địa phương trước khi ra sân bay trở về Ho Chi Minh City, kết thúc chuyến du lịch đầy thú vị.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="popupDatTour" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="btnDongPopup">&times;</span>
+        <h3 style="margin-top:0">ĐĂNG KÝ TƯ VẤN TOUR</h3>
+        <form action="#">
+            <div class="form-group">
+                <label>Tour</label>
+                <input type="text" value="Du Lịch Phú Quốc – Nam Đảo 3 ngày 2 đêm" readonly style="background: #f9f9f9;">
+            </div>
+            <div class="form-group"><label>Tên của bạn (*)</label><input type="text" required></div>
+            <div class="form-group"><label>Email (*)</label><input type="email" required></div>
+            <div class="form-group"><label>Nội dung</label><textarea rows="3"></textarea></div>
+            <button type="submit" class="btn-submit">GỬI LIÊN HỆ</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    var popup = document.getElementById("popupDatTour");
+    var nutMo = document.getElementById("btnMoPopup");
+    var nutDong = document.getElementById("btnDongPopup");
+
+    nutMo.onclick = function() { popup.style.display = "flex"; }
+    nutDong.onclick = function() { popup.style.display = "none"; }
+    window.onclick = function(event) { if (event.target == popup) { popup.style.display = "none"; } }
+</script>
+
+</body>
+</html>

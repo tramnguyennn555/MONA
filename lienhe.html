@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - MONA</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* === RESET CƠ BẢN === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f7f7f7; color: #333; }
+
+        /* === 1. THANH LIÊN HỆ TRÊN CÙNG (MÀU XANH LÁ NHƯ ẢNH 2) === */
+        .top-bar {
+            background-color: #266b3c; /* Màu xanh lá giống ảnh 2 */
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            font-size: 13px;
+        }
+        .top-bar-left span { margin-right: 20px; }
+        .top-bar-left i { margin-right: 5px; }
+        
+        .top-bar-right .btn-book { 
+            background-color: #3cb878; 
+            color: white; 
+            padding: 6px 15px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            border-radius: 3px; 
+            margin-right: 15px; 
+        }
+        .top-bar-right .btn-login { 
+            color: white; 
+            text-decoration: none; /* Bỏ gạch chân cho link Đăng nhập */
+        }
+        .top-bar-right .btn-login:hover { text-decoration: underline; }
+
+        /* === 2. KHUNG ẢNH NỀN LỚN (CHỨA MENU VÀ CHỮ MONA MEDIA) === */
+        .hero-section {
+            /* Hình nền cây cầu giống ảnh 1 */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=1600') center/cover no-repeat;
+            height: 500px; /* Độ cao của cái khung ảnh */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === 3. THANH MENU (NẰM TRONG KHUNG ẢNH) === */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 5%;
+            position: relative;
+        }
+
+        /* Chỉnh Logo */
+        .logo { 
+            font-size: 35px; 
+            font-weight: 900; 
+            color: white; 
+            text-decoration: none; /* Bỏ gạch chân cho link Logo */
+            display: flex; 
+            align-items: center; 
+            gap: 2px; 
+            font-family: 'Arial Black', sans-serif; 
+        }
+        .logo i { font-size: 0.85em; }
+
+        /* Danh sách Menu */
+        .nav-links { 
+            list-style: none; 
+            display: flex; 
+            gap: 30px; 
+            position: absolute; 
+            left: 50%;
+            transform: translateX(-50%); /* Canh giữa màn hình */
+        }
+        .nav-links li a { 
+            color: white; 
+            text-decoration: none; /* Bỏ gạch chân */
+            font-weight: bold; 
+            font-size: 14px; 
+            text-transform: uppercase; 
+            transition: color 0.3s; 
+        }
+        .nav-links li a:hover { color: #3cb878; }
+
+        .search-icon { color: white; text-decoration: none; font-size: 18px; }
+
+        /* === 4. PHẦN CHỮ GIỮA ẢNH (MONA MEDIA & CHỮ CHẠY) === */
+        .hero-content {
+            text-align: center;
+            color: white;
+            margin-top: 100px; /* Đẩy chữ xuống giữa ảnh */
+        }
+        .hero-content h1 {
+            font-size: 60px;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* CSS cho chữ chạy */
+        .scrolling-text {
+            width: 50%; /* Độ dài của khúc chữ chạy */
+            margin: 0 auto; /* Canh ra giữa */
+            font-size: 18px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span><i class="fa-solid fa-location-dot"></i> ĐỊA CHỈ</span>
+            <span><i class="fa-solid fa-envelope"></i> EMAIL</span>
+            <span><i class="fa-solid fa-phone"></i> 076 922 0162</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="dattour.html" class="btn-book">Đặt Tour Online</a>
+            <a href="dangnhapp.html" class="btn-login">Đăng nhập</a>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        
+        <nav class="main-nav">
+            <a href="tinhoc.html" class="logo">M<i class="fa-solid fa-earth-americas"></i>NA</a>
+            
+            <ul class="nav-links">
+                <li><a href="gioithieu.html">Giới thiệu</a></li>
+                <li><a href="tintuc.html">Tin tức</a></li>
+                <li><a href="lienhe.html">Liên hệ</a></li>
+            </ul>
+
+            <a href="#" class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
+        </nav>
+
+        <div class="hero-content">
+            <h1>MONA </h1>
+            <p>Liên hệ ✨</p>
+            
+            <marquee class="scrolling-text" scrollamount="5">
+               Bảo Trâm ---- Nguyễn Mai ---- Lê Mai ---- Quỳnh Trâm ---- Sinh Hùng ---- Huyền Nhung
+            </marquee>
+        </div>
+
+    </div>
+
+</body>
+</html>

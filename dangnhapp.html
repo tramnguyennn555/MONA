@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - MONA Travel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* === RESET & CHUẨN BỊ NỀN === */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            /* Ảnh nền phủ toàn màn hình */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* === KHUNG ĐĂNG NHẬP === */
+        .login-card {
+            background: rgba(255, 255, 255, 0.95); /* Màu trắng hơi trong suốt */
+            width: 400px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        /* Logo trong form */
+        .login-logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #266b3c;
+            text-decoration: none;
+            font-family: 'Arial Black', sans-serif;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+
+        /* Cấu trúc ô nhập liệu */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            text-align: left;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: #888;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #3cb878;
+            box-shadow: 0 0 8px rgba(60, 184, 120, 0.2);
+        }
+
+        /* Quên mật khẩu & Ghi nhớ */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+        .login-options a {
+            color: #266b3c;
+            text-decoration: none;
+        }
+        .login-options a:hover { text-decoration: underline; }
+
+        /* Nút bấm */
+        .btn-login {
+            width: 100%;
+            background: #3cb878;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background: #266b3c;
+            transform: translateY(-2px);
+        }
+
+        /* Đăng ký */
+        .register-link {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+        .register-link a {
+            color: #3cb878;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Nút quay lại trang chủ */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .back-home:hover { background: #3cb878; }
+    </style>
+</head>
+<body>
+
+    <a href="tinhoc.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Quay lại trang chủ</a>
+
+    <div class="login-card">
+        <a href="index.html" class="login-logo">M<i class="fa-solid fa-earth-americas"></i>NA</a>
+        
+        <h2>Đăng Nhập</h2>
+        
+        <form action="#">
+            <div class="input-group">
+                <label>Tên đăng nhập / Email</label>
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="Nhập tài khoản..." required>
+            </div>
+            
+            <div class="input-group">
+                <label>Mật khẩu</label>
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="login-options">
+                <label><input type="checkbox"> Ghi nhớ tôi</label>
+                <a href="#">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="btn-login" onclick="alert('Đăng nhập thành công! Chào mừng bạn trở lại.')">
+                ĐĂNG NHẬP
+            </button>
+        </form>
+
+        <div class="register-link">
+            Chưa có tài khoản? <a href="#">Đăng ký ngay</a>
+        </div>
+    </div>
+
+</body>
+</html>

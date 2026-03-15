@@ -1,0 +1,1279 @@
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.container: {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.top-bar{
+    background-color: #0d3b4c;
+    color: white;
+    font-size: 12px;
+    padding: 5px 0;
+}
+.contact-info span {
+    margin-right: 20px;
+}
+.btn-book {
+    background-color: #44b633;
+    padding: 8px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 2px;
+}
+.btn-login {
+    color: #888;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* Header */
+header {
+    background-color: rgba(13, 59, 76, 0.9);
+    padding: 15px 0;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+}
+nav ul li {
+    margin: 0 15px;
+}
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+.badge {
+    background: #44b633;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+.nav-icons {
+    color: white;
+    display: flex;
+    gap: 20px;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero-content p {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+.hero-content h1 {
+    font-size: 60px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+.btn-cta {
+    background-color: #44b633;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Slider arrows & Dots */
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 3;
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+.dots {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+}
+.dot.active { background: white; }
+/* Search Filter Bar Styling */
+.search-filter-container {
+    position: absolute;
+    bottom: -30px; /* Đẩy xuống một nửa để nằm đè lên mép ảnh */
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 5px;
+    z-index: 5;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.filter-item {
+    flex: 1;
+    border: 1px solid #eee;
+    margin: 0 5px;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.filter-item select {
+    border: none;
+    outline: none;
+    width: 100%;
+    appearance: none; /* Ẩn mũi tên mặc định của trình duyệt */
+    background: transparent;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+.filter-item i {
+    font-size: 10px;
+    color: #888;
+    pointer-events: none;
+}
+
+.checkbox-item {
+    display: flex;
+    justify-content: space-between;
+    min-width: 120px;
+}
+
+.checkbox-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.btn-search {
+    background-color: #32ba27;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-search:hover {
+    background-color: #28a01f;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Điều chỉnh lại Hero để thanh search không bị che */
+.hero {
+    margin-bottom: 50px; 
+}
+/* Container dọc cho phần thân bài */
+.container-column {
+    max-width: 1200px;
+    margin: 80px auto; /* Tạo khoảng cách với thanh search phía trên */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tiêu đề & Dấu chấm xanh */
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.section-title h2 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 10px;
+}
+.title-line {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+.dot-green {
+    width: 8px;
+    height: 8px;
+    background-color: #32ba27;
+    border-radius: 50%;
+}
+
+/* Lưới hiển thị Tour */
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Chia 3 cột đều nhau */
+    gap: 25px;
+    width: 100%;
+}
+
+/* Card Tour */
+.tour-card {
+    background: #fff;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.tour-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.tour-img {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 3px solid #eee;
+}
+.tour-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tour-info {
+    padding: 20px;
+    text-align: center;
+}
+.tour-info h3 {
+    font-size: 16px;
+    color: #f18a3a; /* Màu cam giống trong ảnh */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.tour-info .price {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Nút cuộn lên (Back to top) - Góc dưới bên phải */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+/* Banner Khuyến mãi */
+.promotion-banner {
+    position: relative;
+    height: 450px;
+    background: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+
+.promo-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Làm tối ảnh nền để nổi bật chữ */
+}
+
+.promo-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.promo-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.highlight-orange { color: #f18a3a; font-weight: bold; }
+.highlight-green { color: #32ba27; font-weight: bold; }
+
+/* Đồng hồ đếm ngược */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 1px; /* Tạo đường kẻ mờ giữa các ô như trong ảnh */
+    margin: 30px 0;
+}
+
+.countdown-box {
+    background: rgba(0, 0, 0, 0.6); /* Nền đen mờ */
+    width: 200px;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    border: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.countdown-box .number {
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.countdown-box .label {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* Nút Đặt ngay */
+.btn-promo {
+    display: inline-block;
+    background-color: #32ba27;
+    color: white;
+    padding: 12px 35px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-promo:hover {
+    background-color: #28a01f;
+    transform: scale(1.05);
+}
+/* Section Điểm đến phổ biến */
+.popular-destinations {
+    padding: 60px 0;
+    background-color: #fff;
+}
+
+.dest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.dest-card {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.dest-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.dest-card:hover img {
+    transform: scale(1.1); /* Hiệu ứng phóng to nhẹ khi hover */
+}
+
+/* Lớp phủ thông tin trên ảnh */
+.dest-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5); /* Nền đen mờ */
+    color: white;
+    text-align: center;
+}
+
+.dest-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.dest-name {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.dest-price {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.old-price {
+    text-decoration: line-through;
+    font-size: 13px;
+    color: #bbb;
+    margin-right: 10px;
+    font-weight: normal;
+}
+
+/* Nhãn Giảm giá (Màu cam) */
+.badge-discount {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    background-color: #f18a3a;
+    color: white;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 14px;
+    z-index: 2;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+/* Section: Lý do chọn Mona Travel */
+.why-choose-us {
+    padding: 100px 0 60px; /* Padding top lớn để không bị thanh search đè */
+    background: url('anh-bien.jpg') no-repeat center/cover;
+    position: relative;
+    color: white;
+}
+
+.why-choose-us::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Làm tối nền để nổi bật các box trắng */
+}
+
+.container-column {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    padding: 0 15px;
+}
+
+.section-main-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.reason-card {
+    background: white;
+    padding: 30px 20px;
+    display: flex;
+    align-items: flex-start;
+    color: #333;
+    transition: 0.3s;
+}
+
+.reason-card:hover {
+    transform: translateY(-5px);
+}
+
+.reason-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #44b633; /* Màu xanh lá đặc trưng */
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.reason-text h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.reason-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+}
+/* Section Cẩm nang du lịch */
+.travel-guide {
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.guide-card {
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    transition: 0.3s ease;
+}
+
+.guide-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.guide-img {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.guide-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.guide-card:hover .guide-img img {
+    transform: scale(1.1);
+}
+
+.guide-content {
+    padding: 20px;
+}
+
+.guide-content h3 {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn 2 dòng tiêu đề */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.guide-date {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.guide-excerpt {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Giới hạn 3 dòng mô tả */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Back to top button */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+/* Testimonials Section */
+.testimonials {
+    position: relative;
+    padding: 80px 0;
+    background: url('tải xuống.jfif') no-repeat center center/cover;
+    text-align: center;
+    color: white;
+}
+
+.testimonial-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(13, 59, 76, 0.7); /* Màu xanh đen mờ để đồng bộ với website */
+}
+
+.relative { position: relative; z-index: 2; }
+
+.section-title.white h2 { color: white; }
+.section-title.white p { font-style: italic; opacity: 0.9; margin-top: 5px; }
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.testimonial-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.customer-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid rgba(255,255,255,0.2);
+    margin-bottom: 20px;
+}
+
+.customer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rating {
+    color: #f18a3a; /* Màu cam cho sao */
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.comment {
+    font-size: 14px;
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 20px;
+    min-height: 80px;
+}
+
+.customer-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.customer-name span {
+    font-weight: normal;
+    color: #ccc;
+    font-size: 13px;
+}
+/* Section Thiên đường hội tụ */
+.heaven-gallery {
+    margin-top: 80px;
+    margin-bottom: 100px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* Lớp phủ đen và chữ khi hover */
+.gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Mặc định ẩn chữ */
+    transition: 0.4s ease;
+}
+
+.gallery-overlay h3 {
+    color: white;
+    font-size: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    transform: translateY(20px);
+    transition: 0.4s ease;
+}
+
+/* Hiệu ứng khi rê chuột vào */
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1; /* Hiện lớp phủ */
+}
+
+.gallery-item:hover .gallery-overlay h3 {
+    transform: translateY(0); /* Chữ trượt lên */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Section Đăng ký --- */
+.newsletter-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), 
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1350&q=80'); /* Ảnh nền núi */
+    background-size: cover;
+    background-position: center;
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+}
+
+.newsletter-section h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.subscribe-form {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto 50px;
+}
+
+.subscribe-form input {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+}
+
+.subscribe-form button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #4CAF50; /* Màu xanh lá của icon */
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.logo-large img {
+    max-width: 300px;
+    filter: brightness(0) invert(1); /* Chuyển logo sang màu trắng */
+}
+
+/* --- Section Đối tác --- */
+.partners-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.title-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.title-divider::before, .title-divider::after {
+    content: "";
+    height: 1px;
+    width: 100px;
+    background-color: #ccc;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 15px; }
+
+/* Newsletter Section */
+.newsletter-section {
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1350&q=80');
+    background-size: cover; background-position: center;
+    padding: 80px 0; text-align: center; color: white;
+}
+.subscribe-form { position: relative; max-width: 500px; margin: 20px auto; }
+.subscribe-form input { width: 100%; padding: 12px; border: none; border-radius: 4px; }
+.subscribe-form button { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #4CAF50; cursor: pointer; font-size: 20px; }
+.logo-mona img { max-width: 200px; filter: brightness(0) invert(1); margin-top: 20px; }
+
+/* Section Titles */
+.section-header {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 24px;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Khối điều hướng bao gồm 2 đường kẻ và dấu chấm */
+.title-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Khoảng cách giữa đường kẻ và dấu chấm */
+}
+
+/* Tạo đường kẻ ngang mảnh */
+.title-divider .line {
+    height: 1px;
+    width: 80px; /* Độ dài của đường kẻ, bạn có thể chỉnh theo ý muốn */
+    background-color: #ddd; /* Màu xám nhạt của đường kẻ */
+}
+
+/* Cụm 3 dấu chấm xanh */
+.title-divider .dots {
+    display: flex;
+    gap: 4px;
+}
+/* Reset cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    padding: 50px 0;
+}
+
+/* Tiêu đề */
+.header-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header-title h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.divider span:not(.dot) {
+    width: 50px;
+    height: 1px;
+    background-color: #ccc;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ccc;
+    border-radius: 50%;
+}
+
+.dot.active {
+    background-color: #4CAF50;
+}
+
+/* Container chứa các tour */
+.tour-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Thẻ Tour */
+.tour-card {
+    background: #fff;
+    width: 380px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.tour-card:hover {
+    transform: translateY(-5px);
+}
+
+.tour-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.tour-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.tour-info h3 {
+    font-size: 16px;
+    color: #e67e22; /* Màu cam đặc trưng của web du lịch */
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tour-info .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .tour-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .tour-card {
+        width: 90%;
+    }
+}
+/* Style cho ảnh có thể phóng to */
+.zoomable {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.zoomable:hover {
+    opacity: 0.8;
+}
+
+/* Nền đen phía sau khi phóng to */
+.modal {
+    display: none; /* Mặc định ẩn */
+    position: fixed;
+    z-index: 1000;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    overflow: auto;
+}
+
+/* Nội dung ảnh phóng to */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 1000px;
+    animation: zoomIn 0.3s;
+}
+
+/* Hiệu ứng phóng to mượt mà */
+@keyframes zoomIn {
+    from {transform: scale(0)}
+    to {transform: scale(1)}
+}
+
+/* Nút đóng (X) */
+.close {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #bbb;
+}
+.error-msg {
+    background: #e0e0e0; /* Màu xám nhạt như trong hình */
+    color: #b22222; /* Màu đỏ đô */
+    padding: 5px 15px;
+    font-size: 13px;
+    margin-top: 10px;
+    display: inline-block;
+    position: relative;
+    border-radius: 2px;
+}
+
+/* Tạo mũi tên nhỏ chỉ lên trên */
+.error-msg::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent #e0e0e0 transparent;
+}
+
+root {
+    --green: #4CAF50;
+    --dark: #222;
+    --text-gray: #666;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* Top Bar */
+.top-bar { background: #1a241a; color: #fff; font-size: 12px; padding: 10px 0; }
+.contact-info span { margin-right: 20px; color: #999; }
+.btn-tour { background: var(--green); color: white; padding: 10px 20px; text-decoration: none; font-weight: bold; }
+.btn-login { color: #888; text-decoration: none; margin-left: 15px; }
+
+/* Main Header */
+.main-header { background: #333; color: white; padding: 15px 0; }
+.logo { font-size: 28px; font-weight: bold; letter-spacing: 4px; }
+.logo i { font-size: 20px; border: 1px solid white; border-radius: 50%; padding: 3px; }
+
+.main-nav ul { list-style: none; display: flex; }
+.main-nav li { margin: 0 12px; }
+.main-nav a { color: white; text-decoration: none; font-size: 13px; font-weight: bold; }
+.main-nav li.active a { color: var(--green); border-bottom: 2px solid var(--green); padding-bottom: 5px; }
+.badge { background: var(--green); font-size: 9px; padding: 2px 4px; border-radius: 2px; vertical-align: top; }
+
+/* Hero Banner */
+.hero-banner {
+    background: url('https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.overlay { background: rgba(0,0,0,0.3); width: 100%; height: 100%; display: flex; align-items: center; }
+.hero-content { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.hero-content h1 { font-size: 50px; letter-spacing: 5px; margin-bottom: 20px; }
+
+/* Content Layout */
+.section-title { text-align: center; margin: 50px 0; font-size: 24px; position: relative; }
+.main-layout { display: grid; grid-template-columns: 3fr 1fr; gap: 30px; margin-bottom: 50px; }
+
+/* Post Card */
+.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.post-card { border: 1px solid #eee; background: #fff; }
+.post-image { position: relative; overflow: hidden; }
+.post-image img { width: 100%; transition: 0.3s; }
+.post-date { position: absolute; top: 10px; left: 10px; background: var(--green); color: white; padding: 5px 10px; text-align: center; font-weight: bold; }
+.post-date span { display: block; font-size: 11px; font-weight: normal; }
+.post-content { padding: 20px; }
+.post-content h3 { font-size: 16px; margin-bottom: 10px; color: #222; }
+.post-content p { font-size: 13px; color: var(--text-gray); }
+
+/* Sidebar */
+.search-box { display: flex; margin-bottom: 30px; }
+.search-box input { flex: 1; padding: 10px; border: 1px solid #ddd; outline: none; }
+.search-box button { background: #ff6600; color: white; border: none; padding: 0 15px; cursor: pointer; }
+
+.widget-title { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 16px; }
+.recent-list { list-style: none; }
+.recent-list li { display: flex; margin-bottom: 15px; gap: 10px; }
+.recent-list img { width: 60px; height: 60px; object-fit: cover; border-radius: 3px; }
+.recent-list small { color: #999; font-size: 11px; }
+.recent-list a { text-decoration: none; color: #444; font-size: 13px; font-weight: 500; display: block; }/* Styling cho phần Mission */
+.mission-section {
+    padding: 80px 0;
+    background-color: #fff;
+    text-align: center;
+}
+
+.grid-three-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Chia làm 3 cột bằng nhau */
+    gap: 40px; /* Khoảng cách giữa các cột */
+}
+
+.mission-item h3 {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+    letter-spacing: 1px;
+}
+
+.mission-item p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    padding: 0 10px;
+}
+
+/* Tương thích cho thiết bị di động */
+@media (max-width: 768px) {
+    .grid-three-columns {
+        grid-template-columns: 1fr; /* Chuyển thành 1 cột khi màn hình nhỏ */
+        gap: 30px;
+    }
+    
+    .mission-section {
+        padding: 50px 20px;
+    }
+    :root {
+    --green: #4CAF50;
+    --dark: #222;
+    --text-gray: #666;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* Top Bar */
+.top-bar { background: #1a241a; color: #fff; font-size: 12px; padding: 10px 0; }
+.contact-info span { margin-right: 20px; color: #999; }
+.btn-tour { background: var(--green); color: white; padding: 10px 20px; text-decoration: none; font-weight: bold; }
+.btn-login { color: #888; text-decoration: none; margin-left: 15px; }
+
+/* Main Header */
+.main-header { background: #333; color: white; padding: 15px 0; }
+.logo { font-size: 28px; font-weight: bold; letter-spacing: 4px; }
+.logo i { font-size: 20px; border: 1px solid white; border-radius: 50%; padding: 3px; }
+
+.main-nav ul { list-style: none; display: flex; }
+.main-nav li { margin: 0 12px; }
+.main-nav a { color: white; text-decoration: none; font-size: 13px; font-weight: bold; }
+.main-nav li.active a { color: var(--green); border-bottom: 2px solid var(--green); padding-bottom: 5px; }
+.badge { background: var(--green); font-size: 9px; padding: 2px 4px; border-radius: 2px; vertical-align: top; }
+
+/* Hero Banner */
+.hero-banner {
+    background: url('https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.overlay { background: rgba(0,0,0,0.3); width: 100%; height: 100%; display: flex; align-items: center; }
+.hero-content { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+.hero-content h1 { font-size: 50px; letter-spacing: 5px; margin-bottom: 20px; }
+
+/* Content Layout */
+.section-title { text-align: center; margin: 50px 0; font-size: 24px; position: relative; }
+.main-layout { display: grid; grid-template-columns: 3fr 1fr; gap: 30px; margin-bottom: 50px; }
+
+/* Post Card */
+.post-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.post-card { border: 1px solid #eee; background: #fff; }
+.post-image { position: relative; overflow: hidden; }
+.post-image img { width: 100%; transition: 0.3s; }
+.post-date { position: absolute; top: 10px; left: 10px; background: var(--green); color: white; padding: 5px 10px; text-align: center; font-weight: bold; }
+.post-date span { display: block; font-size: 11px; font-weight: normal; }
+.post-content { padding: 20px; }
+.post-content h3 { font-size: 16px; margin-bottom: 10px; color: #222; }
+.post-content p { font-size: 13px; color: var(--text-gray); }
+
+/* Sidebar */
+.search-box { display: flex; margin-bottom: 30px; }
+.search-box input { flex: 1; padding: 10px; border: 1px solid #ddd; outline: none; }
+.search-box button { background: #ff6600; color: white; border: none; padding: 0 15px; cursor: pointer; }
+
+.widget-title { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; font-size: 16px; }
+.recent-list { list-style: none; }
+.recent-list li { display: flex; margin-bottom: 15px; gap: 10px; }
+.recent-list img { width: 60px; height: 60px; object-fit: cover; border-radius: 3px; }
+.recent-list small { color: #999; font-size: 11px; }
+.recent-list a { text-decoration: none; color: #444; font-size: 13px; font-weight: 500; display: block; }
+:root {
+    --green: #4CAF50;
+    --dark-green: #1a241a;
+    --header-bg: #333;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+.container { max-width: 1230px; margin: 0 auto; padding: 0 15px; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* Top Bar */
+.top-bar { background: var(--dark-green); color: #fff; font-size: 12px; padding: 5px 0; }
+.top-left span { margin-right: 15px; color: #aaa; }
+.btn-green { background: var(--green); color: white; padding: 8px 15px; text-decoration: none; font-weight: bold; }
+.btn-login { color: #888; text-decoration: none; margin-left: 15px; }
+
+/* Header */
+.main-header { background: var(--header-bg); color: white; padding: 20px 0; }
+.logo { font-size: 32px; font-weight: bold; letter-spacing: 5px; }
+.logo i { font-size: 22px; border: 1.5px solid white; border-radius: 50%; padding: 4px; margin: 0 2px; }
+.nav-menu ul { list-style: none; display: flex; }
+.nav-menu li {
+.btn-green { background: var(--green); color: white; padding: 8px 15px; text-decoration: none; font-weight: bold; }
+.btn-login { color: #888; text-decoration: none; margin-left: 15px; }

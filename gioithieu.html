@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - MONA Travel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        :root {
+            --mona-green: #275a39; 
+            --btn-green: #51b848;  
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; line-height: 1.6; }
+
+        /* === 1. TOP BAR === */
+        .top-bar {
+            background-color: var(--mona-green);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10%;
+            font-size: 12px;
+        }
+        .top-bar-left span { margin-right: 20px; }
+        .top-bar-left i { margin-right: 5px; }
+        
+        .btn-online { 
+            background-color: #3cb878; 
+            color: white; 
+            padding: 5px 12px; 
+            text-decoration: none; 
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* CSS MỚI CHO LINK ĐĂNG NHẬP */
+        .link-login {
+            margin-left: 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .link-login:hover {
+            color: var(--btn-green);
+        }
+
+        /* === 2. HEADER === */
+        header {
+            position: absolute;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(0,0,0,0.1);
+        }
+        .logo { 
+            font-size: 30px; font-weight: bold; color: white; text-decoration: none; 
+            display: flex; align-items: center; gap: 8px;
+        }
+        .nav-links { list-style: none; display: flex; gap: 25px; }
+        .nav-links li a { 
+            color: white; text-decoration: none; font-weight: bold; 
+            font-size: 14px; text-transform: uppercase; 
+        }
+        .nav-links li a:hover { color: var(--btn-green); }
+
+        /* === 3. HERO SECTION === */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600') center/cover no-repeat;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        .hero h1 { font-size: 50px; text-transform: uppercase; margin-bottom: 20px; }
+        .hero p { max-width: 700px; font-size: 18px; line-height: 1.8; }
+
+        /* === 4. NỘI DUNG === */
+        .intro-section { padding: 80px 10%; display: flex; gap: 50px; align-items: center; background: #fff; }
+        .intro-text h2 { color: var(--mona-green); font-size: 30px; margin-bottom: 20px; }
+        .intro-text p { color: #555; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span><i class="fa-solid fa-location-dot"></i> ĐỊA CHỈ</span>
+            <span><i class="fa-solid fa-envelope"></i> EMAIL</span>
+            <span><i class="fa-solid fa-phone"></i> 076 922 0162</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="dattour.html" class="btn-online">Đặt Tour Online</a>
+            <a href="dangnhapp.html" class="link-login">Đăng nhập</a>
+        </div>
+    </div>
+
+    <header>
+        <a href="tinhoc.html" class="logo">M<i class="fa-solid fa-earth-americas"></i>NA</a>
+        <ul class="nav-links">
+            <li><a href="gioithieu.html">GIỚI THIỆU</a></li> 
+            <li><a href="tintuc.html">TIN TỨC</a></li>
+            <li><a href="lienhe.html">LIÊN HỆ</a></li>
+        </ul>
+        <div style="color:white; font-size: 18px;"><i class="fa-solid fa-magnifying-glass"></i></div>
+    </header>
+
+    <section class="hero">
+        <h1>MONA TRAVEL</h1>
+        <p>Chào mừng bạn đến với MONA TRAVEL ✨ Nơi kết nối những tâm hồn yêu khám phá và đam mê những hành trình bất tận trên khắp mọi miền tổ quốc.</p>
+    </section>
+
+    <section class="intro-section">
+        <div class="intro-text">
+            <h2>Về chúng tôi</h2>
+            <p><strong> MỤC TIÊU:</strong> Trang web được tạo ra nhằm giới thiệu những địa điểm du lịch đẹp, thú vị và đáng khám phá. Qua đó giúp mọi người biết thêm nhiều điểm đến hấp dẫn, đồng thời hiểu hơn về thiên nhiên, văn hóa và con người ở nhiều vùng đất khác nhau.</p>
+            <p><strong> SỨ MỆNH:</strong> Sứ mệnh của trang web là truyền cảm hứng du lịch và khám phá thế giới. Trang web mong muốn mang đến những thông tin hữu ích, hình ảnh đẹp và những câu chuyện thú vị để mọi người có thêm động lực tìm hiểu và trải nghiệm những vùng đất mới.</p>
+            <p><strong>TƯƠNG LAI:</strong> Trong tương lai, mình hy vọng trang web sẽ ngày càng phát triển với nhiều bài viết, hình ảnh và chia sẻ về du lịch hơn. 🌏✈️</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500" style="border-radius: 10px; width: 400px;" alt="Travel">
+    </section>
+
+</body>
+</html>

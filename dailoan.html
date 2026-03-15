@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đài Loan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>/* Font chữ cơ bản giống các trang tin tức hiện nay */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.blog-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Tiêu đề */
+.category {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.main-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 10px 0;
+    line-height: 1.3;
+}
+
+.divider {
+    width: 40px;
+    height: 3px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+/* Banner và Badge ngày tháng */
+.banner-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.date-badge {
+    position: absolute;
+    top: 20px;
+    left: -10px; /* Tạo hiệu ứng hơi nhô ra ngoài */
+    background: #fff;
+    border: 2px solid #4CAF50; /* Màu xanh lá như trong ảnh */
+    padding: 5px 10px;
+    text-align: center;
+    z-index: 10;
+}
+
+.date-badge .day {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.date-badge .month {
+    font-size: 12px;
+    color: #4CAF50;
+}
+
+/* Hình ảnh */
+.featured-image, .content-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Nội dung văn bản */
+.section-title {
+    font-size: 24px;
+    margin: 30px 0 20px;
+    color: #222;
+}
+
+p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+@media (max-width: 600px) {
+    .blog-container {
+        padding: 15px;
+    }
+    .main-title {
+        font-size: 24px;
+    }
+}
+/* Thêm dòng này vào class có sẵn của bạn */
+.blog-container {
+    position: relative; /* Bắt buộc có để nút "hít" vào khung này */
+    max-width: 800px;
+    margin: 40px auto; /* Tăng margin top một chút để nút có chỗ hiển thị */
+    background: #fff;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Style cho nút quay lại hình tròn */
+.btn-back-blog {
+    position: absolute;
+    top: -20px; /* Cho đè lên cạnh trên của khung trắng */
+    left: -20px; /* Cho đè ra ngoài cạnh trái một chút */
+    width: 45px;
+    height: 45px;
+    background-color: #4CAF50; /* Màu xanh lá chuẩn của badge ngày tháng */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+    transition: 0.3s ease;
+}
+
+.btn-back-blog:hover {
+    background-color: #388E3C;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+    <article class="blog-container">
+        <a href="tinhoc.html" class="btn-back-blog" title="Quay lại">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <header class="post-header">
+            <p class="category">TIN TỨC</p>
+            <h1 class="main-title">Vì sao bạn phải đến Đài Loan một lần trong đời?</h1>
+            <div class="divider"></div>
+        </header>
+        <div class="banner-wrapper">
+            <div class="date-badge">
+                <span class="day">07</span>
+                <span class="month">Th12</span>
+            </div>
+            <img src="https://vj-prod-website-cms.s3.ap-southeast-1.amazonaws.com/shutterstock708596188huge-1676553890156.jpg" alt="Đài Loan" class="featured-image">
+        </div>
+        <section class="post-content">
+    <img src="https://cdn3.ivivu.com/2017/12/vi-sao-ban-phai-den-dai-loan-mot-lan-trong-doi-ivivu-1.jpg" alt="Khung cảnh tuyệt đẹp tại Đài Loan" class="content-image">
+    <p class="image-caption">
+        <strong>Khung cảnh tuyệt đẹp: </strong> Đài Loan được bao phủ bởi màu xanh của cây cối và rừng nhiệt đời. Thủ phủ Đài Bắc nằm giữa những dãy núi, với công viên quốc gia Dương Minh Sơn cách đó chưa đầy 12 km. Cảnh quan mỗi vùng trên đảo biến đổi khác lạ, có đủ núi non hùng vĩ và bãi cát trắng mịn. <em>Ảnh: Taiwan.</em>
+    </p>
+    </section>
+    <section class="post-content">
+    <img src="https://cdn3.ivivu.com/2017/12/vi-sao-ban-phai-den-dai-loan-mot-lan-trong-doi-ivivu-2.jpg" alt="Khung cảnh tuyệt đẹp tại Đài Loan" class="content-image">
+    <p class="image-caption">
+       <strong>Nhiều lễ hội sôi động: </strong> Đài Loan có vô số lễ hội và dịp kỷ niệm diễn ra quanh năm, từ lễ hội đèn lồng, đua thuyền rồng đến lễ hội kinh khí cầu, cùng nhiều lễ hội truyền thống khác.<em>Ảnh: CNTraveler.</em>
+    </p>
+    </article>
+
+</body>
+</html>
